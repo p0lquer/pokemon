@@ -1,0 +1,73 @@
+<!-- Hero Section -->
+<div class="bg-light py-5 mb-4 rounded">
+    <div class="container">
+        <div class="row">
+            <div class="col text-center">
+                <h1 class="display-4 fw-bold">{{page-title}}</h1>
+                <p class="lead text-muted">{{page-description}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-palette-fill"></i> {{#if editMode}}Editar Tipo: {{type.primaryType}}{{else}}Nuevo Tipo{{/if}}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/types/{{#if editMode}}edit{{else}}nuevo{{/if}}">
+                    
+                    <!-- Primary Type -->
+                    <div class="mb-3">
+                        <label for="primaryType" class="form-label">Nombre del Tipo <span class="text-danger">*</span></label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="primaryType" 
+                            name="primaryType" 
+                            value="{{#if editMode}}{{type.primaryType}}{{/if}}" 
+                            placeholder="Ej: Fuego, Agua, Planta" 
+                            required 
+                        />
+                        <small class="form-text text-muted">
+                            Este será el nombre que aparecerá en los Pokémon
+                        </small>
+                    </div>
+
+                    <input type="hidden" name="secondaryType" value="" id="hiddenSecondaryType" />
+
+                    {{#if editMode}}
+                    <input type="hidden" name="typeId" value="{{type.id}}" />
+                    {{/if}}
+                    <!-- Buttons -->
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-info btn-lg text-white">
+                            <i class="bi bi-save"></i> {{#if editMode}}Actualizar{{else}}Guardar{{/if}} Tipo
+                        </button>
+                        <a href="/types" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Volver a la lista
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    
+
+
+    document.getElementById('primaryType').addEventListener('input', function(e) {
+        document.getElementById('hiddenSecondaryType').value = e.target.value;
+    });
+    
+    {{#if editMode}}
+    document.getElementById('hiddenSecondaryType').value = '{{type.primaryType}}';
+    {{/if}}
+</script>

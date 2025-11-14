@@ -1,0 +1,70 @@
+<!-- Hero Section -->
+<div class="bg-light py-5 mb-4 rounded">
+    <div class="container">
+        <div class="row">
+            <div class="col text-center">
+                <h1 class="display-4 fw-bold">{{page-title}}</h1>
+                <p class="lead text-muted">Gestiona las regiones del mundo Pokémon</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Bar -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h3 class="mb-0">Regiones Pokémon</h3>
+        <p class="text-muted">{{regions.length}} región(es) registrada(s)</p>
+    </div>
+    <div class="col-md-6 text-end">
+        <a href="/regions/nuevo" class="btn btn-success btn-lg">
+            <i class="bi bi-plus-circle"></i> Agregar Región
+        </a>
+    </div>
+</div>
+
+<!-- Regions Cards -->
+<div class="row g-4">
+    {{#each regions}}
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm hover-shadow">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-geo-alt-fill"></i> {{this.name}}</h5>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <p class="card-text flex-grow-1">
+                    {{#if this.description}}
+                    {{this.description}}
+                    {{else}}
+                    <em class="text-muted">Sin descripción</em>
+                    {{/if}}
+                </p>
+                <div class="d-flex gap-2 mt-auto">
+                    <a href="/regions/edit/{{this.id}}" class="btn btn-sm btn-outline-primary flex-fill">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                    <form method="post" action="/regions/delete"  style="display: inline;" class="delete-region-form">
+                        <input type="hidden" value="{{this.id}}" name="regionId" />
+                        <input type="hidden" value="{{this.name}}" name="regionName" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                            <i class="bi bi-trash"></i> Borrar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{else}}
+    <div class="col-12">
+        <div class="alert alert-info text-center" role="alert">
+            <h4 class="alert-heading"><i class="bi bi-info-circle"></i> No hay regiones disponibles</h4>
+            <p>Comienza agregando tu primera región.</p>
+            <hr>
+            <a href="/regions/nuevo" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Agregar Región
+            </a>
+        </div>
+    </div>
+    {{/each}}
+</div>
+<script src="/assets/js/main.js"></script>

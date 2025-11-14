@@ -1,0 +1,99 @@
+<!-- Hero Section -->
+<div class="bg-light py-5 mb-4 rounded">
+    <div class="container">
+        <div class="row">
+            <div class="col text-center">
+                <h1 class="display-4 fw-bold">{{page-title}}</h1>
+                <p class="lead text-muted">{{page-description}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Form Section -->
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-credit-card-2-front"></i> {{#if editMode}}Editar Pokémon: {{pokemon.name}}{{else}}Nuevo Pokémon{{/if}}</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/pokemons/{{#if editMode}}edit{{else}}nuevo{{/if}}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Nombre del Pokémon <span class="text-danger">*</span></label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="name" 
+                            name="name" 
+                            value="{{#if editMode}}{{pokemon.name}}{{/if}}" 
+                            placeholder="Ej: Pikachu" 
+                            required 
+                        />
+                    </div>
+                    <div class="mb-3">
+                        <label for="primaryType" class="form-label">Tipo Primario <span class="text-danger">*</span></label>
+                        <select class="form-select" id="primaryType" name="primaryType" required>
+                            <option value="" disabled {{#unless editMode}}selected{{/unless}}>Seleccione el tipo primario</option>
+                            {{#each types}}
+                            <option value="{{this.id}}" {{#if ../editMode}}{{#if (eq this.id ../pokemon.primaryType)}}selected{{/if}}{{/if}}>
+                                {{this.primaryType}}
+                            </option>
+                            {{/each}}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="secondaryType" class="form-label">Tipo Secundario<span class="text-danger">*</span></label>
+                        <select class="form-select" id="secondaryType" name="secondaryType" required>
+                            <option value="">Sin tipo secundario</option>
+                            {{#each types}}
+                            <option value="{{this.id}}" {{#if ../editMode}}{{#if (eq this.id ../pokemon.secondaryType)}}selected{{/if}}{{/if}}>
+                                {{this.secondaryType}}
+                            </option>
+                            {{/each}}
+                        </select>
+                    </div>
+
+                    <!-- Region -->
+                    <div class="mb-3">
+                        <label for="regionId" class="form-label">Región <span class="text-danger">*</span></label>
+                        <select class="form-select" id="regionId" name="regionId" required>
+                            <option value="" disabled {{#unless editMode}}selected{{/unless}}>Seleccione una región</option>
+                            {{#each regions}}
+                            <option value="{{this.id}}" {{#if ../editMode}}{{#if (eq this.id ../pokemon.regionId)}}selected{{/if}}{{/if}}>
+                                {{this.name}}
+                            </option>
+                            {{/each}}
+                        </select>
+                    </div>
+
+                    <!-- Image URL -->
+                    <div class="mb-3">
+                        <label for="imgUrl" class="form-label">URL de Imagen </label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="imgUrl" 
+                            name="imgUrl" 
+                            value="{{#if editMode}}{{pokemon.imgUrl}}{{/if}}" 
+                            required
+                        />
+                        <small class="form-text text-muted">Solo el nombre del archivo (ej: pikachu.png)</small>
+                    </div>
+
+                    {{#if editMode}}
+                    <input type="hidden" name="pokemonId" value="{{pokemon.id}}" />
+                    {{/if}}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-save"></i> {{#if editMode}}Actualizar{{else}}Guardar{{/if}} Pokémon
+                        </button>
+                        <a href="/pokemons" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Volver a la lista
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

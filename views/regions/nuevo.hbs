@@ -1,0 +1,65 @@
+<!-- Hero Section -->
+<div class="bg-light py-5 mb-4 rounded">
+    <div class="container">
+        <div class="row">
+            <div class="col text-center">
+                <h1 class="display-4 fw-bold">{{page-title}}</h1>
+                <p class="lead text-muted">{{page-description}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-geo-alt-fill"></i> {{#if editMode}}Editar Región: {{region.name}}{{else}}Nueva Región{{/if}}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/regions/{{#if editMode}}edit{{else}}nuevo{{/if}}">
+                    
+                    <!-- Region Name -->
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Nombre de la Región <span class="text-danger">*</span></label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="name" 
+                            name="name" 
+                            value="{{#if editMode}}{{region.name}}{{/if}}" 
+                            placeholder="Ej: Kanto, Johto, Hoenn" 
+                            required 
+                        />
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Descripción <small class="text-muted">(Opcional)</small></label>
+                        <textarea 
+                            class="form-control" 
+                            id="description" 
+                            name="description" 
+                            rows="4"
+                            placeholder="Describe las características de esta región..."
+                        >{{#if editMode}}{{region.description}}{{/if}}</textarea>
+                    </div>
+
+                    {{#if editMode}}
+                    <input type="hidden" name="regionId" value="{{region.id}}" />
+                    {{/if}}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-save"></i> Guardar 
+                        </button>
+                        <a href="/regions" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Volver a la lista
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
